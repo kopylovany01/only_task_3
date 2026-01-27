@@ -12,8 +12,15 @@ class TestFooterFromMainPage:
         yield
 
     def test_guest_should_see_footer(self, browser, setup):
-        self.page.should_be_footer()
+        assert self.page.is_footer_present(), "Footer element is not present"
 
-    def test_guest_should_see_footer_links(self, browser, setup):
-        self.page.footer_should_has_links()
+    def test_guest_should_see_email_link_in_footer(self, browser, setup):
+        assert self.page.is_footer_email_correct(), "Footer element doesn't have email link"
+
+    def test_guest_should_see_phone_link_in_footer(self, browser, setup):
+        assert self.page.is_footer_phone_correct(), "Footer element doesn't have phone link"
+
+    def test_guest_should_see_telegram_link_in_footer(self, browser, setup):
+        assert self.page.is_footer_telegram_correct(), "Footer element doesn't have telegram link"
+
 

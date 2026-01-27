@@ -29,12 +29,16 @@ class BasePage:
         except NoSuchElementException:
             return False
 
-    def should_be_footer(self):
-        assert self.is_element_present(*BasePageLocators.FOOTER)
+    def is_footer_present(self):
+        return self.is_element_present(*BasePageLocators.FOOTER)
 
-    def footer_should_has_links(self):
-        assert self.is_element_text_equal(*BasePageLocators.FOOTER_EMAIL, "hello@only.digital"), f"Unexpected email text in footer. Expected: hello@only.digital"
-        assert self.is_element_text_equal(*BasePageLocators.FOOTER_PHONE_NUMBER, "+7 (495) 740 99 79"), f"Unexpected phone text in footer. Expected: +7 (495) 740 99 79"
-        assert self.is_element_text_equal(*BasePageLocators.FOOTER_TELEGRAM, "@onlydigitalagency"), f"Unexpected email text in footer. Expected: @onlydigitalagency"
+    def is_footer_email_correct(self):
+        return self.is_element_text_equal(*BasePageLocators.FOOTER_EMAIL, "hello@only.digital")
+
+    def is_footer_phone_correct(self):
+        return self.is_element_text_equal(*BasePageLocators.FOOTER_PHONE_NUMBER, "+7 (495) 740 99 79")
+
+    def is_footer_telegram_correct(self):
+        return self.is_element_text_equal(*BasePageLocators.FOOTER_TELEGRAM, "@onlydigitalagency")
 
 
